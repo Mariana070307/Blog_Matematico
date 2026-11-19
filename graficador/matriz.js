@@ -104,8 +104,16 @@ function restar(A, B) {
  * En una imagen: k > 1 aclara, 0 < k < 1 oscurece.
  */
 function escalar(k, A) {
-  // TODO Workshop 1
-  pendiente('escalar', 'Workshop 1');
+
+  const [filas, columnas] = orden(A)
+  const Resultado = crearMatriz(filas, columnas)
+  for (let f = 0; f < filas; f++) {
+    for(let c = 0; c < columnas; c++) {
+      R[f][c] = K * A[f][c];
+    }
+    return R;
+  }
+  
 }
 
 /**
@@ -115,8 +123,16 @@ function escalar(k, A) {
  * Ojo: el resultado NO tiene el mismo tamaño que A (salvo si es cuadrada).
  */
 function transpuesta(A) {
-  // TODO Workshop 1
-  pendiente('transpuesta', 'Workshop 1');
+  const [filas, columnas] = orden(A);
+  const R = crearMatriz(columnas, filas);
+  //Algoritmo para la transpuesta
+  for(let f= 0; f < filas; f++) {
+    for(let c = 0; c < columnas; c++) {
+      R[c][f] = A[f][c];
+    }
+  }
+  return R;
+  //pendiente('transpuesta', 'Workshop 1');
 }
 
 /**
@@ -144,7 +160,17 @@ function multiplicar(A, B) {
 /** Determinante de una matriz 2 × 2:  ad − bc */
 function det2(T) {
   // TODO Workshop 2
-  pendiente('det2', 'Workshop 2');
+ //pendiente('det2', 'Workshop 2');
+ 
+ var determinante = 0;
+ const a = T[0][0];
+ const b = T[0][1];
+ const c = T[1][0];
+ const d = T[1][1];
+
+ determinante = a * d - b * c; 
+ return determinante;
+
 }
 
 /**
@@ -172,6 +198,14 @@ function transformar(x, y, T) {
 function determinante(A) {
   // TODO Workshop 2
   pendiente('determinante', 'Workshop 2');
+  const [filas,columnas] = orden(A);
+  const determinante = 0;
+  if (filas == 2) {
+  determinante = det2(A); 
+  return determinante; 
+  } else {
+    pendiente('determinante', 'Workshop 2');
+  }
 }
 
 
