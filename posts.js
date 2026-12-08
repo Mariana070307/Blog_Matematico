@@ -59,7 +59,7 @@ const publicaciones = [
     id: "Matrices",
     unidad: 3,
     titulo: "Matrices",
-    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    archivo: "Entradas/matricesI.js",
     fecha: "2026-12-07",
     resumen: "Definición, tipos de matrices, suma/resta, multiplicación escalar, multiplicación matricial, Transpuesta, Inversa (2x2)."
   }
@@ -67,7 +67,7 @@ const publicaciones = [
     id: "Matrices II",
     unidad: 3,
     titulo: "Matrices II",
-    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    archivo: "Entradas/matricesII.js",
     fecha: "2026-12-07",
     resumen: "Determinantes, determinantes de 2x2, determinantes de 3x3 (Sarrus), Cofactores (nxn)"
   }
@@ -75,7 +75,7 @@ const publicaciones = [
     id: "Matrices III",
     unidad: 3,
     titulo: "Matrices III",
-    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    archivo: "Entradas/matricesIII.js",
     fecha: "2026-12-07",
     resumen: "Sistemas de ecuaciones, matriz expandida, método de Gauss, método de Gauss-Jordan"
   }
@@ -83,7 +83,7 @@ const publicaciones = [
     id: "Matrices IV",
     unidad: 3,
     titulo: "Matrices IV",
-    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    archivo: "Entradas/matricesIV.js",
     fecha: "2026-12-07",
     resumen: "Matriz inversa (nxn), Regla de Cramer, Ecuaciones cuadráticas, Ecuaciones matriciales"
   }

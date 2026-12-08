@@ -393,6 +393,58 @@
         }
         .herramienta span{ color: #c9cad3; }
     }
+    /* ===== Lista de entradas ===== */
+    #lista-entradas{
+        list-style-type: none;
+        background: none;
+        border: 0;
+        padding: 0;
+    }
+    #lista-entradas li{
+        background-color: #fafafa;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 15px;
+        margin-bottom: 12px;
+        transition: transform .2s, box-shadow .2s;
+    }
+    #lista-entradas li:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,.1);
+    }
+    #lista-entradas a{
+        color: #1a5276;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    #lista-entradas a:hover{
+        color: #2980b9;
+        text-decoration: underline;
+    }
+    .fecha-post{
+        display: inline-block;
+        font-size: 12px;
+        color: #7f8c8d;
+        margin-left: 8px;
+    }
+    .resumen-post{
+        margin: 8px 0 0 0;
+        background-color: transparent;
+        padding: 0;
+        font-size: 14px;
+        cursor: default;
+    }
+
+    @media (prefers-color-scheme: dark){
+        #lista-entradas li{
+            background-color: #1b1b23;
+            border-color: #2c2c37;
+        }
+        #lista-entradas a{ color: #6fb1dc; }
+        #lista-entradas a:hover{ color: #9fd0f0; }
+        .resumen-post{ color: #c9cad3; }
+    }
 </style>
 </head>
 
@@ -409,6 +461,29 @@
     <h1 id="titulo">Unidad 3</h1>
 
     <h2 class="subtitulo">Temas de la unidad</h2>
+    <ul id="lista-entradas"></ul>
+
+    <script src="posts.js"></script>
+    <script>
+        const contenedorLista = document.getElementById('lista-entradas');
+        const postsUnidad = (typeof publicaciones !== 'undefined')
+            ? publicaciones.filter(p => p.unidad === 3)
+            : [];
+
+        if (postsUnidad.length > 0) {
+            postsUnidad.forEach(post => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <a href="${post.url || 'entrada.html?id=' + post.id}">${post.titulo}</a>
+                    <span class="fecha-post">${post.fecha}</span>
+                    <p class="resumen-post">${post.resumen}</p>
+                `;
+                contenedorLista.appendChild(li);
+            });
+        } else {
+            contenedorLista.innerHTML = '<li>No hay entradas en esta unidad aún.</li>';
+        }
+    </script>
 
     <h2 class="subtitulo">Herramientas</h2>
 
