@@ -337,6 +337,30 @@
         ul, ol{ background-color: #1b1b23; border-color: #2c2c37; }
         th, td{ border-color: #2c2c37; }
     }
+    nav a{
+        display:block;
+        color:var(--muted);
+        text-decoration:none;
+        font-weight:700;
+        font-size:1.05rem;
+        padding:12px 20px;
+        border-bottom:4px solid transparent;
+        margin-bottom:-2px;
+    }
+    nav a:hover{
+        color:var(--text);
+    }
+    nav a[aria-selected="true"]{
+        color:var(--text);
+        border-bottom-color:var(--red);
+    }
+
+    @media (max-width:600px){
+        nav a{
+            font-size:.9rem;
+            padding:10px 12px;
+        }
+    }
 </style>
 </head>
 

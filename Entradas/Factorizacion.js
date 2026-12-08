@@ -5,7 +5,7 @@ contenidoEntrada = `
    
     <h3>Métodos de Factorización.</h3>
     <ol>
-        <li> Por Factor Común <a href="Por_Factor_Comun.html" class="volver"> ← Ver más</a></li> 
+        <li> Por Factor Común <a href="Entradas/Por_Factor_Comun.html" class="volver"> ← Ver más</a></li> 
         <li> Con Productos Notables <a href="Con_Productos_Notables.html" class="volver"> ← Ver más</a></li>
     </ol>
 

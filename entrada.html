@@ -50,7 +50,7 @@
 <body>
 
     <header>
-        <a href="index.html" class="volver">← Volver al índice</a>
+        <a id="enlace-volver" href="index.html" class="volver">← Volver</a>
         <h1 id="titulo-entrada">Cargando título...</h1>
         <small id="fecha-entrada"></small>
     </header>
@@ -67,18 +67,25 @@
         const contenedor = document.getElementById('contenido-entrada');
 
         if (postInfo) {
-            document.getElementById('titulo-pagina').textContent = postInfo.titulo + " - Blog Matemático";
-            document.getElementById('titulo-entrada').textContent = postInfo.titulo;
-            document.getElementById('fecha-entrada').textContent = "Publicado el: " + postInfo.fecha;
+    document.getElementById('titulo-pagina').textContent = postInfo.titulo + " - Blog Matemático";
+    document.getElementById('titulo-entrada').textContent = postInfo.titulo;
+    document.getElementById('fecha-entrada').textContent = "Publicado el: " + postInfo.fecha;
 
-            const script = document.createElement('script');
-            script.src = postInfo.archivo;
-            script.onload = () => { contenedor.innerHTML = contenidoEntrada; };
-            script.onerror = () => { contenedor.innerHTML = "<p>Error al cargar el contenido de la entrada.</p>"; };
-            document.body.appendChild(script);
-        } else {
-            contenedor.innerHTML = "<p>Entrada no encontrada.</p>";
-        }
+    // ↓ NUEVO: el botón volver lleva a la unidad de esta entrada
+    if (postInfo.unidad) {
+        const enlace = document.getElementById('enlace-volver');
+        enlace.href = 'unidad' + postInfo.unidad + '.html';
+        enlace.textContent = '← Volver a la Unidad ' + postInfo.unidad;
+    }
+
+    const script = document.createElement('script');
+    script.src = postInfo.archivo;
+    script.onload = () => { contenedor.innerHTML = contenidoEntrada; };
+    script.onerror = () => { contenedor.innerHTML = "<p>Error al cargar el contenido de la entrada.</p>"; };
+    document.body.appendChild(script);
+} else {
+    contenedor.innerHTML = "<p>Entrada no encontrada.</p>";
+}
     </script>
 </body>
 </html>

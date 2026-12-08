@@ -358,6 +358,57 @@
         ul, ol{ background-color: #1b1b23; border-color: #2c2c37; }
         th, td{ border-color: #2c2c37; }
     }
+    #lista-entradas{
+        list-style-type: none;
+        background: none;
+        border: 0;
+        padding: 0;
+    }
+    #lista-entradas li{
+        background-color: #fafafa;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 15px;
+        margin-bottom: 12px;
+        transition: transform .2s, box-shadow .2s;
+    }
+    #lista-entradas li:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,.1);
+    }
+    #lista-entradas a{
+        color: #1a5276;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    #lista-entradas a:hover{
+        color: #2980b9;
+        text-decoration: underline;
+    }
+    .fecha-post{
+        display: inline-block;
+        font-size: 12px;
+        color: #7f8c8d;
+        margin-left: 8px;
+    }
+    .resumen-post{
+        margin: 8px 0 0 0;
+        background-color: transparent;
+        padding: 0;
+        font-size: 14px;
+        cursor: default;
+    }
+    /*Sirve para dar oscuridad y legibilidad al fondo*/
+     @media (prefers-color-scheme: dark){
+        #lista-entradas li{
+            background-color: #1b1b23;
+            border-color: #2c2c37;
+        }
+        #lista-entradas a{ color: #6fb1dc; }
+        #lista-entradas a:hover{ color: #9fd0f0; }
+        .resumen-post{ color: #c9cad3; }
+    }
 </style>
 </head>
 
@@ -370,20 +421,34 @@
   <a role="tab" id="t-2" aria-selected="false" href="unidad2.html">Unidad 2</a>
   <a role="tab" id="t-3" aria-selected="false" href="unidad3.html">Unidad 3</a>
 </nav>
+</script>
     <!--Titulo de la unidad-->
     <h1 id="titulo">Unidad 1</h1>
 
-    <h2 class="subtitulo">Temas de la unidad</h2>
+        <h2 class="subtitulo">Temas de la unidad</h2>
+    <ul id="lista-entradas"></ul>
 
-<!--temas-->
-    <p onclick="alternarLista('temas')" style="cursor: pointer;">
-        Temas
-    </p>
-    <ul id="temas">
-        <li onclick="resaltarElemento(this)">Tema 1: escribe aquí la descripción.</li>
-        <li onclick="resaltarElemento(this)">Tema 2: escribe aquí la descripción.</li>
-        <li onclick="resaltarElemento(this)">Tema 3: escribe aquí la descripción.</li>
-    </ul>
+    <script src="posts.js"></script>
+    <script>
+        const contenedorLista = document.getElementById('lista-entradas');
+        const postsUnidad = (typeof publicaciones !== 'undefined')
+            ? publicaciones.filter(p => p.unidad === 1)
+            : [];
+
+        if (postsUnidad.length > 0) {
+            postsUnidad.forEach(post => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <a href="${post.url || 'entrada.html?id=' + post.id}">${post.titulo}</a>
+                    <span class="fecha-post">${post.fecha}</span>
+                    <p class="resumen-post">${post.resumen}</p>
+                `;
+                contenedorLista.appendChild(li);
+            });
+        } else {
+            contenedorLista.innerHTML = '<li>No hay entradas en esta unidad aún.</li>';
+        }
+</script>
 
     <script>
 
@@ -406,31 +471,7 @@
             const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
             titulo.style.color = randomColor;
         });
-
     </script>
-
-<!--Resumen-->
-    <p>Resumen de la unidad </p>
-    <table>
-        <tr>
-            <th>Tema</th>
-            <th>Explicación</th>
-        </tr>
-        <tr>
-            <td onclick="resaltarElemento(this)">Tema 1</td>
-            <td onclick="resaltarElemento(this)">Escribe aquí la explicación.</td>
-        </tr>
-        <tr>
-            <td onclick="resaltarElemento(this)">Tema 2</td>
-            <td onclick="resaltarElemento(this)">Escribe aquí la explicación.</td>
-        </tr>
-    </table>
-<!--Ejercicios-->
-    <p onclick="alternarLista('ejercicios')"> Ejercicios </p>
-    <ol id="ejercicios">
-        <li onclick="resaltarElemento(this)">Ejercicio 1: escribe aquí el problema.</li>
-        <li onclick="resaltarElemento(this)">Ejercicio 2: escribe aquí el problema.</li>
-    </ol>
-
+    
 </body>
 </html>
