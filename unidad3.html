@@ -358,6 +358,41 @@
         ul, ol{ background-color: #1b1b23; border-color: #2c2c37; }
         th, td{ border-color: #2c2c37; }
     }
+    /* ===== Tarjeta de herramientas ===== */
+    .herramienta{
+        display: block;
+        background-color: #fafafa;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 15px;
+        margin-bottom: 12px;
+        color: #1a5276;
+        text-decoration: none;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .herramienta:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,.1);
+    }
+    .herramienta strong{
+        display: block;
+        font-size: 18px;
+    }
+    .herramienta span{
+        display: block;
+        margin-top: 8px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    @media (prefers-color-scheme: dark){
+        .herramienta{
+            background-color: #1b1b23;
+            border-color: #2c2c37;
+            color: #6fb1dc;
+        }
+        .herramienta span{ color: #c9cad3; }
+    }
 </style>
 </head>
 
@@ -375,15 +410,12 @@
 
     <h2 class="subtitulo">Temas de la unidad</h2>
 
-<!--temas-->
-    <p onclick="alternarLista('temas')" style="cursor: pointer;">
-        Temas
-    </p>
-    <ul id="temas">
-        <li onclick="resaltarElemento(this)">Tema 1: escribe aquí la descripción.</li>
-        <li onclick="resaltarElemento(this)">Tema 2: escribe aquí la descripción.</li>
-        <li onclick="resaltarElemento(this)">Tema 3: escribe aquí la descripción.</li>
-    </ul>
+    <h2 class="subtitulo">Herramientas</h2>
+
+    <a class="herramienta" href="graficador.html">
+        <strong>Graficador de Matrices</strong>
+        <span>Convierte una matriz en imagen y aplícale operaciones matriciales.</span>
+    </a>
 
     <script>
 
@@ -408,29 +440,6 @@
         });
 
     </script>
-
-<!--Resumen-->
-    <p>Resumen de la unidad </p>
-    <table>
-        <tr>
-            <th>Tema</th>
-            <th>Explicación</th>
-        </tr>
-        <tr>
-            <td onclick="resaltarElemento(this)">Tema 1</td>
-            <td onclick="resaltarElemento(this)">Escribe aquí la explicación.</td>
-        </tr>
-        <tr>
-            <td onclick="resaltarElemento(this)">Tema 2</td>
-            <td onclick="resaltarElemento(this)">Escribe aquí la explicación.</td>
-        </tr>
-    </table>
-<!--Ejercicios-->
-    <p onclick="alternarLista('ejercicios')"> Ejercicios </p>
-    <ol id="ejercicios">
-        <li onclick="resaltarElemento(this)">Ejercicio 1: escribe aquí el problema.</li>
-        <li onclick="resaltarElemento(this)">Ejercicio 2: escribe aquí el problema.</li>
-    </ol>
 
 </body>
 </html>

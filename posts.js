@@ -55,5 +55,37 @@ const publicaciones = [
     fecha: "2026-10-29",
     resumen: "Definición y resolución de ecuaciones de primer grado."
   }
+  ,{
+    id: "Matrices",
+    unidad: 3,
+    titulo: "Matrices",
+    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    fecha: "2026-12-07",
+    resumen: "Definición, tipos de matrices, suma/resta, multiplicación escalar, multiplicación matricial, Transpuesta, Inversa (2x2)."
+  }
+  ,{
+    id: "Matrices II",
+    unidad: 3,
+    titulo: "Matrices II",
+    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    fecha: "2026-12-07",
+    resumen: "Determinantes, determinantes de 2x2, determinantes de 3x3 (Sarrus), Cofactores (nxn)"
+  }
+  ,{
+    id: "Matrices III",
+    unidad: 3,
+    titulo: "Matrices III",
+    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    fecha: "2026-12-07",
+    resumen: "Sistemas de ecuaciones, matriz expandida, método de Gauss, método de Gauss-Jordan"
+  }
+  ,{
+    id: "Matrices IV",
+    unidad: 3,
+    titulo: "Matrices IV",
+    archivo: "Entradas/Ecuaciones_Primer_Grado.js",
+    fecha: "2026-12-07",
+    resumen: "Matriz inversa (nxn), Regla de Cramer, Ecuaciones cuadráticas, Ecuaciones matriciales"
+  }
 ];
 // Poner siempre una coma despues de las llaves sino se rompe el código.
