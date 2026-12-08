@@ -46,50 +46,7 @@
             cursor: pointer;
             padding: 4px;
     }
-    #lista-entradas {
-        list-style-type: none;
-    }
-    #lista-entradas li {
-            background-color: #fafafa;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            padding: 15px;
-            margin-bottom: 12px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        #lista-entradas li:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        #lista-entradas a {
-            color: #1a5276;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        #lista-entradas a:hover {
-            color: #2980b9;
-            text-decoration: underline;
-        }
-
-        .fecha-post {
-            display: inline-block;
-            font-size: 12px;
-            color: #7f8c8d;
-            margin-left: 8px;
-        }
-
-        .resumen-post {
-            margin: 8px 0 0 0;
-            background-color: transparent;
-            padding: 0;
-            font-size: 14px;
-            color: #555;
-        }
-
+     
         /* Clases auxiliares para elementos interactivos */
         ul.interactivo {
             background-color: #fafafa;
@@ -337,35 +294,49 @@
         font-size:.8rem;
         padding:0 20px 30px
     }
-    /* Tarjeta de herramientas */
-.herramienta {
-    display: block;
-    background-color: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 12px;
-    color: #1a5276;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.herramienta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.herramienta strong {
-    display: block;
-    font-size: 18px;
-}
-
-.herramienta span {
-    display: block;
-    margin-top: 8px;
-    font-size: 14px;
-    color: #555;
-}
+    body > *:not(nav){
+        width: calc(100% - 40px);
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    table{
+        display: block;
+        overflow-x: auto;
+    }
+    th, td{
+        word-break: break-word;
+    }
+    @media (max-width: 600px){
+        body > *:not(nav){
+            width: calc(100% - 28px);
+        }
+        nav{
+            padding: 0 10px;
+        }
+        nav .brand span:last-child{
+            display: none;          /* deja solo el logo FA */
+        }
+        nav button{
+            font-size: .9rem;
+            padding: 10px 12px;
+        }
+        h2{
+            font-size: 1.2rem;
+        }
+        p, li{
+            font-size: 15px;
+        }
+        ul, ol{
+            padding: 12px 14px 12px 30px;
+        }
+    }
+    @media (prefers-color-scheme: dark){
+        h1{ color: #6fb1dc; border-bottom-color: #6fb1dc; }
+        p{ background-color: #23232d; }
+        ul, ol{ background-color: #1b1b23; border-color: #2c2c37; }
+        th, td{ border-color: #2c2c37; }
+    }
 </style>
 </head>
 
@@ -373,26 +344,15 @@
 <body>
 <nav role="tablist">
   <div class="brand"><span class="logo">FA</span><span>Blog Matemático</span></div>
-  <button role="tab" id="t-inicio" aria-selected="true">Inicio</button>
-  <button role="tab" id="t-pilotos" aria-selected="false" href="unidad1.html">Unidad 1</button>
-  <button role="tab" id="t-escuderias" aria-selected="false" href="unidad2.html">Unidad 2</button>
-  <button role="tab" id="t-escuderias" aria-selected="false" href="unidad3.html">Unidad 3</button>
+  <a role="tab" id="t-inicio"   aria-selected="true"  href="index.html">Inicio</a>
+  <a role="tab" id="t-unidad1"  aria-selected="false" href="unidad1.html">Unidad 1</a>
+  <a role="tab" id="t-unidad2"  aria-selected="false" href="unidad2.html">Unidad 2</a>
+  <a role="tab" id="t-unidad3"  aria-selected="false" href="unidad3.html">Unidad 3</a>
 </nav>
     <!--Titulo del blog-->
     <h1 id="titulo">Blog Matemático Interactivo</h1>
 
-    <!--Subtitulo del blog-->
-    <h2 class="subtitulo">Zona de aprendizaje</h2>
-    
-    <ul id="lista-entradas"></ul>
-
     <h2 class="subtitulo">Recursos y Conceptos Básicos</h2>
-<h2 class="subtitulo">Herramientas</h2>
-
-<a class="herramienta" href="graficador.html">
-    <strong>Graficador de Matrices</strong>
-    <span>Convierte una matriz en imagen y aplícale operaciones matriciales.</span>
-</a>
     
 <!--principales conceptos-->
     <p onclick="alternarLista('conceptos')" style="cursor: pointer;">
@@ -409,27 +369,9 @@
         <li onclick="resaltarElemento(this)">Estadística: Recopila, organiza, analiza e interpreta 
             datos para obtener información y tomar decisiones.</li>
     </ul>
-    
-    <script src="posts.js"></script>
 
     <script>
-        // Cargar dinámicamente las entradas definidas en posts.js
-        const contenedorLista = document.getElementById('lista-entradas');
-
-        if (typeof publicaciones !== 'undefined' && publicaciones.length > 0) {
-            publicaciones.forEach(post => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <a href="entrada.html?id=${post.id}">${post.titulo}</a>
-                    <span class="fecha-post">${post.fecha}</span>
-                    <p class="resumen-post">${post.resumen}</p>
-                `;
-                contenedorLista.appendChild(li);
-            });
-        } else {
-            contenedorLista.innerHTML = '<li>No hay entradas publicadas aún.</li>';
-        }
-
+        
         // Funciones de interacción rápida
         function cambiarColorTitulo() {
             var titulo = document.getElementById('titulo');
@@ -444,7 +386,11 @@
         function resaltarElemento(elemento) {
             elemento.classList.toggle('resaltado');
         }
-        
+        const  titulo= document.getElementById('titulo');
+        titulo.addEventListener("click", () => {
+            const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+            titulo.style.color = randomColor;
+        });
 
     </script>
 
@@ -478,22 +424,6 @@
         <li onclick="resaltarElemento(this)">Ejecutar las operaciones requeridas.</li>
         <li onclick="resaltarElemento(this)">Revisar y verificar la solución.</li>
     </ol>
-<!--funciones-->
-    <script>
-        function alternarLista(id) {
-            document.getElementById(id). classList.toggle('oculto');
-        }
-        function resaltarElemento(elemento) {
-            elemento.classList.toggle('resaltado');
-        }
-    </script>
 
-    <script>
-        const  titulo= document.getElementById('titulo');
-        titulo.addEventListener("click", () => {
-            const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
-            titulo.style.color = randomColor;
-        });
-    </script>
 </body>
 </html>
