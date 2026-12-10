@@ -1,25 +1,3 @@
-// =============================================================
-//  matriz.js — Operaciones con matrices
-//
-//  Aquí vive SOLO la matemática: nada de canvas ni de botones.
-//  Una matriz es un arreglo de renglones:
-//
-//      const A = [[1, 2, 3],
-//                 [4, 5, 6]];      // orden 2 × 3
-//
-//      A[1][2]  →  6               // renglón 2, columna 3 (desde 0)
-//
-//  En cada workshop vas a programar las funciones que tienen
-//  "TODO". Puedes probarlas en la consola del navegador (F12):
-//
-//      sumar([[1, 2]], [[3, 4]])   →  [[4, 6]]
-// =============================================================
-
-
-// -------------------------------------------------------------
-//  Herramientas ya hechas — úsalas dentro de tus funciones
-// -------------------------------------------------------------
-
 /** Regresa [m, n]: número de renglones y de columnas. */
 function orden(A) {
   return [A.length, A[0].length];
