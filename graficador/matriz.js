@@ -49,6 +49,14 @@ function pendiente(nombre, workshop) {
   throw new Error(`${nombre}() todavía no está programada — ${workshop}.`);
 }
 
+function esCero(v) {
+  return Math.abs(v) < 1e-10;
+}
+
+function limpiar(v) {
+  return Math.round(v * 1e10) / 1e10;
+}
+
 
 // =============================================================
 //  WORKSHOP 1 — Matrices                         Actividad #27
@@ -143,6 +151,9 @@ function transpuesta(A) {
   }
   return Resultante;
 }
+// las filas pasan a ser columnas
+/* A= [[1, 2, 3][4, 5, 6]] --> AT = [[1,4][2,5][3,6]]
+
 
 /**
  * Multiplicación matricial A · B: renglón por columna.
@@ -159,19 +170,19 @@ function multiplicar(A, B) {
   // TODO Workshop 1
   //pendiente('multiplicar', 'Workshop 1');
   // obtener las filas y las columnas de cada matriz
-  const [filasA, columnasA] = orden(A);
-  const [filasB, columnasB] = orden(B);
+  const [filasA, columnasA] = orden(A); // filas= tal, columnas= tal solo de la matrirz A
+  const [filasB, columnasB] = orden(B); // filas= tal, columnas= tal solo de la matrirz B
   if (columnasA != filasB) {
     throw new Error('Para multiplicar, las columnas de A deben ser iguales a los renglones de B.');
   }
   // el resultado es de filasA × columnasB, lleno de ceros
-  const Resultante = crearMatriz(filasA, columnasB);
+  const Resultante = crearMatriz(filasA, columnasB); // matriz con puros ceros
   // algoritmo de la multiplicación: renglón por columna
-  for (let f = 0; f < filasA; f++) {
-    for (let c = 0; c < columnasB; c++) {
+  for (let f = 0; f < filasA; f++) { // resultado de las filas de A
+    for (let c = 0; c < columnasB; c++) { // resultado de las columnas de B
       // recorrer el renglón f de A y la columna c de B, y acumular
-      for (let k = 0; k < columnasA; k++) {
-        Resultante[f][c] = Resultante[f][c] + A[f][k] * B[k][c];
+      for (let k = 0; k < columnasA; k++) { // acumula todo
+        Resultante[f][c] = Resultante[f][c] + A[f][k] * B[k][c]; // da el resultado final
       }
     }
   }
@@ -188,12 +199,12 @@ function multiplicar(A, B) {
 function det2(T) {
   // TODO Workshop 2
   //pendiente('det2', 'Workshop 2');
-  const a = T[0][0];
-  const b = T[0][1];
-  const c = T[1][0];
-  const d = T[1][1];
+  const a = T[0][0]; // (fila 0, columna 0)
+  const b = T[0][1]; // (fila 0, columna 1)
+  const c = T[1][0]; // (fila 1, columna 0)
+  const d = T[1][1]; // (fila 1, columna 1)
 
-  const determinante = a * d - b * c;
+  const determinante = a * d - b * c; 
   return determinante;
 }
 
@@ -342,15 +353,15 @@ function inversa2x2(T) {
   const c = T[1][0];
   const d = T[1][1];
 
-  const determinante = det2(T);
+  const det = det2(T);
   // si el determinante es 0, no hay inversa
-  if (determinante == 0) {
+  if (det == 0) {
     return null;
   }
   // intercambiar a y d, cambiar el signo de b y c, dividir entre el determinante
-  const Resultante = [
-    [ d / determinante, -b / determinante],
-    [-c / determinante,  a / determinante]
+  return [
+    [ d / det, -b / det],
+    [-c / det,  a / det]
   ];
   // Regresamos el resultado
   return Resultante;
