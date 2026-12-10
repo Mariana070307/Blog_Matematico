@@ -193,7 +193,7 @@ function det2(T) {
 function transformar(x, y, T) {
   // TODO Workshop 2
   //pendiente('transformar', 'Workshop 2');
-  const a = T[0][0];
+  const a = T[0][0]; // son las posiciones
   const b = T[0][1];
   const c = T[1][0];
   const d = T[1][1];
@@ -223,17 +223,18 @@ function determinante(A) {
   const [filas, columnas] = orden(A);
   if (filas != columnas) {
     throw new Error('El determinante solo existe para matrices cuadradas.');
-  }
+  } // revisa que si sea cuadrada
   // caso 1 × 1: el determinante es el único elemento
   if (filas == 1) {
-    return A[0][0];
+    return A[0][0]; // solo si es 1x1 este seria su resultado
   }
   // caso base: 2 × 2
   if (filas == 2 && columnas == 2) {
     const determinante = det2(A);
     return determinante;
-  }
+  } // se usa det2(A)
   // cofactores sobre el renglón 0
+  //se usa si es mas grande
   let suma = 0;
   for (let c = 0; c < columnas; c++) {
     // armar el menor: A sin el renglón 0 y sin la columna c
